@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variabilidad desde el diseño</title>
+<style>
+  :root{
+    --azul:#0b3b8c; --azul2:#0b5ed7; --morado:#6f42c1; --verde:#198754; --teal:#0f8b8d; --naranja:#f59e0b;
+    --txt:#1f2937; --muted:#4b5563; --line:#dbeafe; --bg:#ffffff; --soft:#f8fafc;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#f3f6fb;color:var(--txt);font-family:Arial,Helvetica,sans-serif;line-height:1.55}
+  #ai-workflow{max-width:1100px;margin:24px auto;padding:0 12px}
+  .hero{background:linear-gradient(135deg,var(--azul),var(--azul2));color:#fff;padding:30px;border-radius:22px 22px 0 0}
+  .hero h1{margin:0;font-size:2rem;line-height:1.2;font-weight:700;text-transform:none}
+  .hero p{margin:8px 0 0;font-size:1.04rem}
+  .shell{border:3px solid var(--azul);border-top:0;border-radius:0 0 22px 22px;background:#fff;padding:24px}
+  .intro{background:#eef4ff;border-left:6px solid var(--azul);padding:14px 16px;border-radius:12px;margin:0 0 22px}
+  .toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 24px}
+  .tab{border:2px solid #dbeafe;background:#f8fbff;color:var(--azul);border-radius:999px;padding:9px 14px;font-weight:700;cursor:pointer}
+  .tab.active{background:var(--azul);color:#fff;border-color:var(--azul)}
+  .editbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#fff7ed;border:1px solid #fed7aa;border-left:6px solid var(--naranja);padding:12px 14px;border-radius:12px;margin:0 0 22px}
+  .editbar button{background:#111827;color:#fff;border:0;border-radius:999px;padding:9px 13px;font-weight:700;cursor:pointer}
+  .editbar small{color:#633806}
+  .section{display:none}.section.active{display:block}
+  .progress-track{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 24px}
+  .progress-step{text-decoration:none;color:var(--txt);background:#f8fafc;border:2px solid #dbeafe;border-radius:14px;padding:12px;min-height:94px;display:flex;flex-direction:column;gap:6px}
+  .progress-number{width:34px;height:34px;border-radius:999px;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700}
+  .blue{background:var(--azul2)}.purple{background:var(--morado)}.green{background:var(--verde)}.teal{background:var(--teal)}.orange{background:var(--naranja)}
+  .progress-title{font-weight:700;font-size:.95rem}.progress-label{font-size:.82rem;color:var(--muted)}
+  .mini-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 24px}
+  .mini-flow div{background:#f8fafc;border:1px solid #e5e7eb;padding:11px;border-radius:10px;text-align:center;font-weight:700;font-size:.9rem}
+  details{margin-bottom:18px;border-radius:16px;overflow:hidden;background:#fff;border:2px solid #dbeafe}
+  summary{cursor:pointer;list-style:none;padding:18px;background:#f7faff} summary::-webkit-details-marker{display:none}
+  .summary-row{display:flex;align-items:center;gap:14px}.step-icon{min-width:46px;height:46px;border-radius:999px;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.15rem}
+  h2,h3,h4{margin-top:0;text-transform:none} h2{font-size:1.45rem} h3{font-size:1.18rem;margin-bottom:4px} h4{font-size:1.02rem;margin-bottom:8px}
+  .step-body{padding:20px;border-top:1px solid #e5e7eb}.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
+  .card,.role-card,.output-card{border-radius:12px;padding:16px;border:1px solid #e5e7eb;background:#f9fbff}.role-card{background:#fff;border-left:6px solid var(--azul2)}.output-card{background:#f5f9ff;margin-bottom:12px}
+  .checkpoint{background:#fff7ed;border:1px solid #fed7aa;border-left:6px solid var(--naranja);border-radius:12px;padding:14px 16px;margin:16px 0}
+  table{width:100%;border-collapse:collapse;margin:10px 0} th,td{border:1px solid #d7e3f9;padding:10px;text-align:left;vertical-align:top} th{background:#dceaff}
+  .tag{display:inline-block;padding:4px 8px;border-radius:999px;background:#eef2ff;color:#3730a3;font-weight:700;font-size:.8rem;margin:2px 4px 2px 0}
+  .note-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.note{background:#f8fafc;border:1px solid #e5e7eb;border-left:6px solid var(--azul2);border-radius:12px;padding:14px}
+  .timeline{display:grid;gap:12px}.phase{display:grid;grid-template-columns:140px 1fr;gap:12px;background:#f8fafc;border:1px solid #e5e7eb;border-radius:14px;padding:14px}.when{font-weight:700;color:var(--azul)}
+  [contenteditable="true"]{outline:2px dashed transparent;border-radius:6px} .editing [contenteditable="true"]{outline-color:#f59e0b;background:#fffaf2}
+  @media(max-width:800px){.progress-track,.grid-2,.mini-flow,.note-grid{grid-template-columns:1fr}.phase{grid-template-columns:1fr}.summary-row{align-items:flex-start}}
+</style>
+</head>
+<body>
+<div id="ai-workflow">
+  <div class="hero">
+    <h1 contenteditable="true">Variabilidad desde el diseño</h1>
+    <p contenteditable="true"><strong>Flujo de trabajo apoyado por IA:</strong> meta → barrera → itinerario → validación</p>
+  </div>
+  <div class="shell">
+    <p class="intro" contenteditable="true">Este artefacto presenta el cronograma y el flujo de trabajo del proyecto de capstone. La idea central es que la variabilidad del estudiantado debe integrarse desde el diseño inicial, no añadirse como adaptación posterior. La IA funciona como una arquitectura de apoyo: hace visibles barreras, alternativas y decisiones, pero el juicio pedagógico sigue siendo humano.</p>
+    <div class="editbar"><button onclick="toggleEdit()" id="editBtn">Activar edición</button><small>Al activar la edición, puedes modificar el texto directamente. Para conservar los cambios, selecciona todo el HTML actualizado en el navegador o edítalo en un editor de código antes de subirlo a Canvas.</small></div>
+    <div class="toolbar" role="tablist">
+      <button class="tab active" onclick="showTab('cronograma',this)">Cronograma</button>
+      <button class="tab" onclick="showTab('flujo',this)">Flujo de trabajo</button>
+      <button class="tab" onclick="showTab('ejemplo',this)">Ejemplo de ejecución</button>
+      <button class="tab" onclick="showTab('notas',this)">Notas aclaratorias</button>
+    </div>
+
+    <section id="cronograma" class="section active">
+      <h2 contenteditable="true">Cronograma del proyecto</h2>
+      <div class="timeline">
+        <div class="phase"><div class="when" contenteditable="true">Primavera 2026</div><div contenteditable="true"><strong>STARS Showcase (Scholars Transforming Academic Research Symposium), mayo de 2026.</strong> Presentación inicial del proyecto y primeras impresiones de profesorado, bibliotecarios y diseñadores tecnopedagógicos en UNF.</div></div>
+        <div class="phase"><div class="when" contenteditable="true">Meses 1–2</div><div contenteditable="true"><strong>Capstone del Máster Ejecutivo en Inteligencia Artificial.</strong> Consolidación del prototipo tipo 3: propuesta abierta, flujo de trabajo documentado y demostración con un objetivo de aprendizaje real.</div></div>
+        <div class="phase"><div class="when" contenteditable="true">Meses 2–4</div><div contenteditable="true"><strong>Revisión ética y marco teórico.</strong> Integración de principios de UDL, accesibilidad, carga cognitiva, NACE y la perspectiva SAFE de EDSafe Alliance.</div></div>
+        <div class="phase"><div class="when" contenteditable="true">Meses 4–6</div><div contenteditable="true"><strong>Artículo 1 y difusión teórica.</strong> Redacción del primer artículo centrado en el marco conceptual del proyecto: variabilidad desde el diseño, UDL, accesibilidad, carga cognitiva, NACE y uso responsable de IA.</div></div>
+        <div class="phase"><div class="when" contenteditable="true">Meses 3–6</div><div contenteditable="true"><strong>Financiación interna en UNF.</strong> Preparación de una solicitud para un proyecto piloto con profesorado, diseñadores tecnopedagógicos y, probablemente, con retroalimentación estudiantil.</div></div>
+        <div class="phase"><div class="when" contenteditable="true">Meses 6–10</div><div contenteditable="true"><strong>Piloto institucional.</strong> Grupo de trabajo de 12 a 20 docentes, estudiantes, diseñadores tecnopedagógicos y otros actores institucionales relevantes para probar el flujo, documentar decisiones y refinar el modelo colectivamente.</div></div>
+        <div class="phase"><div class="when" contenteditable="true">Meses 10–15</div><div contenteditable="true"><strong>Artículo 2 y difusión de resultados.</strong> Análisis del piloto: usabilidad, agencia pedagógica, reducción de carga de diseño, refinamiento colectivo del flujo y calidad de los productos generados.</div></div>
+      </div>
+    </section>
+
+    <section id="flujo" class="section">
+      <h2 contenteditable="true">Flujo de trabajo completo</h2>
+      <nav class="progress-track" aria-label="Pasos del flujo de trabajo">
+        <a class="progress-step" href="#step1"><span class="progress-number blue">1</span><span class="progress-title" contenteditable="true">Meta</span><span class="progress-label" contenteditable="true">Clarificar aprendizaje y rigor</span></a>
+        <a class="progress-step" href="#step2"><span class="progress-number purple">2</span><span class="progress-title" contenteditable="true">Barrera</span><span class="progress-label" contenteditable="true">Distinguir fricción y esfuerzo productivo</span></a>
+        <a class="progress-step" href="#step3"><span class="progress-number green">3</span><span class="progress-title" contenteditable="true">Itinerario</span><span class="progress-label" contenteditable="true">Generar rutas de acceso</span></a>
+        <a class="progress-step" href="#step4"><span class="progress-number teal">4</span><span class="progress-title" contenteditable="true">Validación</span><span class="progress-label" contenteditable="true">Revisar UDL, WCAG, NACE y SAFE</span></a>
+      </nav>
+      <div class="mini-flow"><div contenteditable="true">La IA hace visibles posibilidades</div><div contenteditable="true">Las barreras se vuelven observables</div><div contenteditable="true">El profesorado decide</div><div contenteditable="true">El acceso se diseña desde el inicio</div></div>
+
+      <details id="step1" open><summary><div class="summary-row"><div class="step-icon blue">1</div><div><h3 contenteditable="true">Gem 1 — Especificación de objetivo y rigor</h3><p contenteditable="true"><strong>Meta:</strong> clarificar conceptos, habilidades, profundidad cognitiva y alineación con los objetivos del curso.</p></div></div></summary><div class="step-body"><div class="grid-2"><div class="card" contenteditable="true"><h4>Entradas</h4><p><strong>Objetivo del módulo:</strong> “Soy capaz de usar la estructura de <em>gustar</em> y otros verbos similares”.</p><p><strong>Metas del curso:</strong> comunicación escrita interpersonal y comunicación escrita presentacional.</p></div><div class="role-card" contenteditable="true"><h4>Rol del Gem</h4><p>Actúa como arquitecto curricular y auditor pedagógico. Identifica qué debe saber y hacer el estudiante, y con qué nivel de profundidad debe pensar.</p><span class="tag">No proponer actividades todavía</span><span class="tag">Preservar el rigor</span><span class="tag">Separar gramática y comunicación</span></div></div><div class="output-card" contenteditable="true"><h4>Salida esperada</h4><p><strong>Anclaje de rigor:</strong> el estudiantado debe aplicar estructuras tipo <em>gustar</em> en contextos comunicativos significativos, no solo memorizar reglas.</p></div><div class="checkpoint" contenteditable="true"><strong>Punto de decisión docente:</strong> ¿describe el anclaje de rigor el objetivo real? ¿Qué parte de la tarea representa esfuerzo cognitivo legítimo y qué parte añade carga innecesaria?</div></div></details>
+
+      <details id="step2"><summary><div class="summary-row"><div class="step-icon purple">2</div><div><h3 contenteditable="true">Gem 2 — Identificador/Rastreador de barreras</h3><p contenteditable="true"><strong>Barrera:</strong> identificar dificultades predecibles sin reducir el rigor.</p></div></div></summary><div class="step-body"><div class="grid-2"><div class="card" contenteditable="true"><h4>Entradas del Gem 1</h4><ul><li>Objetivo del módulo</li><li>Anclaje de rigor</li><li>Niveles de Bloom esperados</li><li>Metas comunicativas del curso</li></ul></div><div class="role-card" contenteditable="true"><h4>Rol del Gem</h4><p>Detecta barreras instruccionales, estructurales o ambientales que pueden interferir con el aprendizaje previsto.</p><span class="tag">Sin soluciones todavía</span><span class="tag">No reducir el rigor</span><span class="tag">Separar barrera y esfuerzo productivo</span></div></div><table contenteditable="true"><thead><tr><th>Problema</th><th>Tipo</th><th>¿Rigor o barrera?</th><th>Nota docente</th></tr></thead><tbody><tr><td>Comprender los pronombres de objeto indirecto</td><td>Instruccional</td><td>Esfuerzo productivo</td><td>Es central para el objetivo; debe permanecer.</td></tr><tr><td>Explicaciones con terminología densa</td><td>Instruccional</td><td>Barrera</td><td>Puede desviar energía cognitiva hacia la decodificación de términos.</td></tr><tr><td>Transición abrupta de reconocimiento a producción</td><td>Estructural</td><td>Barrera potencial</td><td>Puede sobrecargar la memoria de trabajo.</td></tr></tbody></table><div class="checkpoint" contenteditable="true"><strong>Punto de decisión docente:</strong> ¿qué dificultades pertenecen al aprendizaje previsto y cuáles son carga cognitiva evitable?</div></div></details>
+
+      <details id="step3"><summary><div class="summary-row"><div class="step-icon green">3</div><div><h3 contenteditable="true">Gem 3 — Generador de itinerarios de acceso</h3><p contenteditable="true"><strong>Itinerario:</strong> proponer apoyos intencionales vinculados a barreras específicas.</p></div></div></summary><div class="step-body"><div class="grid-2"><div class="card" contenteditable="true"><h4>Entradas del Gem 2</h4><ul><li>Terminología densa</li><li>Contextualización débil</li><li>Progresión abrupta</li><li>Diseño visual sobrecargado</li></ul></div><div class="role-card" contenteditable="true"><h4>Rol del Gem</h4><p>Genera opciones de acceso que reducen barreras sin convertir el objetivo en una tarea más fácil o menos rigurosa.</p><span class="tag">Representación</span><span class="tag">Compromiso</span><span class="tag">Acción y expresión</span></div></div><table contenteditable="true"><thead><tr><th>Barrera</th><th>Itinerario</th><th>Área UDL</th><th>Rigor preservado</th></tr></thead><tbody><tr><td>Terminología densa</td><td>Mapeo de oraciones con etiquetas y marcadores</td><td>Representación</td><td>El estudiante sigue analizando relaciones gramaticales.</td></tr><tr><td>Progresión abrupta</td><td>Secuencia: identificar → completar → responder → crear</td><td>Acción y expresión</td><td>El estudiante llega a producción independiente.</td></tr></tbody></table><div class="checkpoint" contenteditable="true"><strong>Punto de decisión docente:</strong> elegir pocos itinerarios. Demasiadas opciones pueden convertirse en la nueva barrera, porque la ironía pedagógica también existe.</div></div></details>
+
+      <details id="step4"><summary><div class="summary-row"><div class="step-icon teal">4</div><div><h3 contenteditable="true">Gem 4 — Validación, alineación y accesibilidad</h3><p contenteditable="true"><strong>Validación:</strong> revisar rigor, UDL, WCAG, NACE, carga cognitiva y marco SAFE.</p></div></div></summary><div class="step-body"><div class="grid-2"><div class="card" contenteditable="true"><h4>Preguntas de validación</h4><ul><li>¿Preserva el itinerario el rigor?</li><li>¿Qué principio UDL apoya?</li><li>¿Genera riesgos WCAG?</li><li>¿Apoya competencias NACE?</li><li>¿Es coherente con una implementación responsable de IA?</li></ul></div><div class="role-card" contenteditable="true"><h4>Rol del Gem</h4><p>Determina si los apoyos propuestos son pedagógica, cognitiva, ética y técnicamente defendibles.</p><span class="tag">Rigor</span><span class="tag">UDL</span><span class="tag">WCAG</span><span class="tag">NACE</span><span class="tag">SAFE</span></div></div><table contenteditable="true"><thead><tr><th>Área</th><th>Revisión</th><th>Estado</th></tr></thead><tbody><tr><td>Rigor</td><td>Preserva la aplicación comunicativa en contexto.</td><td>Aprobado</td></tr><tr><td>WCAG</td><td>El color no puede ser el único portador de significado.</td><td>Revisar</td></tr><tr><td>NACE</td><td>Apoya comunicación y razonamiento analítico.</td><td>Aprobado</td></tr></tbody></table><div class="checkpoint" contenteditable="true"><strong>Punto de decisión docente:</strong> aprobar, revisar o rechazar cada itinerario antes de pasar a la construcción.</div></div></details>
+    </section>
+
+    <section id="ejemplo" class="section">
+      <h2 contenteditable="true">Ejemplo de ejecución</h2>
+      <div class="card" contenteditable="true"><h3>Objetivo de aprendizaje auténtico</h3><p><em>Identificar y aplicar el pretérito indefinido frente al imperfecto en contextos narrativos en español.</em></p><p><strong>Nivel:</strong> español intermedio · <strong>Bloom:</strong> comprender, aplicar y justificar · <strong>DOK:</strong> nivel 2–3.</p></div>
+      <div class="output-card" contenteditable="true"><h3>Lectura del flujo</h3><p>El reto productivo es la distinción aspectual en contexto narrativo. No se elimina; se andamia. Las barreras evitables son la morfología irregular, las explicaciones metalingüísticas excesivamente densas y el salto abrupto de reconocimiento a producción.</p></div>
+      <table contenteditable="true"><thead><tr><th>Paso</th><th>Aplicación al ejemplo</th></tr></thead><tbody><tr><td>Meta</td><td>Definir que el objetivo no es solo conjugar, sino seleccionar el aspecto verbal con sentido narrativo.</td></tr><tr><td>Barrera</td><td>Distinguir entre reto conceptual necesario y obstáculos técnicos evitables.</td></tr><tr><td>Itinerario</td><td>Usar líneas de tiempo, ejemplos narrativos, tablas de referencia y producción graduada.</td></tr><tr><td>Validación</td><td>Confirmar accesibilidad, alineación con UDL y preservación del rigor.</td></tr></tbody></table>
+    </section>
+
+    <section id="notas" class="section">
+      <h2 contenteditable="true">Notas aclaratorias</h2>
+      <div class="note-grid">
+        <div class="note" contenteditable="true"><h3>WCAG</h3><p>WCAG significa <em>Web Content Accessibility Guidelines</em>. Son pautas internacionales para crear contenido digital más accesible. En este proyecto sirven para revisar contraste, estructura, navegación, uso de color, texto alternativo y claridad de interacción.</p></div>
+        <div class="note" contenteditable="true"><h3>UDL</h3><p>UDL significa <em>Universal Design for Learning</em>. Es un marco de diseño que propone ofrecer múltiples formas de implicación, representación y acción/expresión para responder a la variabilidad del estudiantado desde el inicio.</p></div>
+        <div class="note" contenteditable="true"><h3>NACE</h3><p>NACE es la <em>National Association of Colleges and Employers</em>. Sus competencias de preparación profesional ayudan a conectar el diseño de aprendizaje con habilidades transferibles como comunicación, pensamiento crítico, colaboración, tecnología y desarrollo profesional.</p></div>
+        <div class="note" contenteditable="true"><h3>EDSafe Alliance</h3><p>EDSafe Alliance trabaja en torno al uso responsable y seguro de la IA en educación. En este proyecto aporta una lente de gobernanza: equidad, transparencia, agencia humana, seguridad, protección de datos y responsabilidad institucional.</p></div>
+        <div class="note" contenteditable="true"><h3>Marco SAFE</h3><p>SAFE puede utilizarse como una herramienta de revisión para decidir cuándo el uso de IA es apropiado, qué riesgos introduce y qué controles humanos son necesarios. En este proyecto se aplica de forma amplia: no solo a la herramienta, sino a la implementación pedagógica.</p></div>
+        <div class="note" contenteditable="true"><h3>Carga cognitiva</h3><p>La carga cognitiva ayuda a distinguir entre esfuerzo necesario para aprender y fricción innecesaria creada por el diseño. El objetivo no es hacer la tarea más fácil, sino retirar obstáculos que no pertenecen al aprendizaje central.</p></div>
+      </div>
+    </section>
+  </div>
+</div>
+<script>
+function showTab(id, btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+}
+function toggleEdit(){
+  const root=document.getElementById('ai-workflow');
+  root.classList.toggle('editing');
+  const editing=root.classList.contains('editing');
+  document.getElementById('editBtn').textContent=editing?'Desactivar edición':'Activar edición';
+}
+</script>
+</body>
+</html>
